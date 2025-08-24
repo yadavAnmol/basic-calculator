@@ -1,0 +1,136 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #165672;
+  color: #063970;
+}
+
+.calculator {
+  background-color: var(--calculator-bg-color, #1e81b0);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.2);
+  position: relative;
+}
+
+.title {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+#display {
+  max-width: 1280px;
+  padding: 10px;
+  text-align: right;
+  font-size: 1.5rem;
+  border-radius: 5px;
+  border: none;
+  margin-bottom: 10px;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.btn {
+  padding: 20px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 5px;
+  background-color: #ffffff;
+  color: var(--button-text-color, #063970);
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.btn:hover {
+  background-color: lightblue;
+}
+
+.btn:active {
+  background-color: #165672;
+}
+
+.theme-toggle {
+  position: absolute;
+  top: -15px;
+  right: -15px;
+  width: 50px;
+  height: 50px;
+  border: none;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: var(--button-text-color, #063970);
+  cursor: pointer;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+body.light-theme {
+  --calculator-bg-color: #e5a8df;
+  --button-text-color: #063970;
+  background-color: #981e8d;
+  color: #630359;
+}
+
+body.light-theme .btn {
+  background-color: #063970;
+  color: #e5a8df;
+}
+
+body.light-theme .btn:hover {
+  background-color: #c756bc;
+  color: #063970;
+}
+
+body.light-theme .theme-toggle {
+  background-color: #063970;
+  color: #e5a8df;
+}
+
+@media (max-width: 600px) {
+  .calculator {
+    width: 90%;
+    padding: 15px;
+    margin: 0 auto;
+  }
+
+  .theme-toggle {
+    width: 40px;
+    height: 40px;
+    right: -10px;
+    top: -10px;
+  }
+
+  .title {
+    font-size: 1rem;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  #display {
+    font-size: 1.2rem;
+    padding: 8px;
+    margin-bottom: 8px;
+    border: none;
+    width: 100%;
+    max-width: 100%;
+    box-shadow: none;
+  }
+
+  .buttons {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+  }
+}
